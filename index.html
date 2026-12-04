@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&subset=vietnamese&display=swap" media="print" onload="this.media='all'">
 <title>Thư của Nguyễn Thị Thanh Chân</title>
 <style>
 /* VOICE: 安静、克制，像一部只有五个镜头的短片
@@ -70,12 +72,18 @@ body.is-paused .paused-note{opacity:1}
 .scene{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
 padding:calc(var(--st) + 72px) 26px calc(var(--sb) + 60px);visibility:hidden;pointer-events:none;opacity:0;transition:opacity 1.4s ease,visibility 0s 1.4s}
 .scene.on{visibility:visible;pointer-events:auto;opacity:1;transition:opacity 1.4s ease .5s}
-.words{font-family:var(--serif);font-size:clamp(21px,5.9vw,30px);line-height:2.05;letter-spacing:.14em;text-shadow:0 2px 22px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.35);transition:opacity 2.4s ease,filter 2.4s ease}
+.words{font-family:var(--serif);font-size:clamp(23px,6.5vw,33px);line-height:2;letter-spacing:.12em;color:#fbf3e4;text-shadow:0 1px 2px rgba(0,0,0,.45),0 2px 24px rgba(0,0,0,.6);transition:opacity 2.4s ease,filter 2.4s ease}
 .words.out{opacity:0;filter:blur(8px)}
+.nmw{margin:0 0 30px;transition:opacity 2.6s ease,filter 3s ease,transform 3.2s cubic-bezier(.2,.7,.2,1)}
+.name{display:inline-block;white-space:nowrap;font-family:"Cormorant Garamond","Times New Roman",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(29px,8.2vw,44px);line-height:1.35;letter-spacing:.02em;padding:0 .12em;
+background:linear-gradient(100deg,#b4864a 0%,#f2d9a0 22%,#fff6de 36%,#e6c182 52%,#b4864a 70%,#f4dca4 88%,#b4864a 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none!important;
+filter:drop-shadow(0 0 12px rgba(240,200,130,.5)) drop-shadow(0 1px 1px rgba(0,0,0,.4));animation:gold 7s linear infinite}
+.nmw::after{content:"";display:block;width:72px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,#e8c88a,transparent);opacity:.8}
+@keyframes gold{to{background-position:-260% 0}}
 .ln{display:block;opacity:0;filter:blur(10px);transform:translateY(14px);transition:opacity 1.6s ease,filter 1.9s ease,transform 2.2s cubic-bezier(.2,.7,.2,1)}
 .ln.v{opacity:1;filter:blur(0);transform:none}
 .scene:not(#s1) .ln.v{animation:lglow 3.2s ease-out}
-@keyframes lglow{0%{text-shadow:0 0 22px rgba(255,222,165,.95),0 0 6px rgba(255,236,200,.8)}100%{text-shadow:0 2px 22px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.35)}}
+@keyframes lglow{0%{text-shadow:0 0 22px rgba(255,222,165,.95),0 0 6px rgba(255,236,200,.8)}100%{text-shadow:0 1px 2px rgba(0,0,0,.45),0 2px 24px rgba(0,0,0,.6)}}
 </style>
 
 <canvas class="layer" id="la"></canvas>
@@ -100,13 +108,13 @@ padding:calc(var(--st) + 72px) 26px calc(var(--sb) + 60px);visibility:hidden;poi
 </div>
 
 <!-- 第一幕 相遇 -->
-<section class="scene" id="s0"><div class="words">
+<section class="scene" id="s0"><div class="ln nmw"><span class="name">Nguyễn Thị Thanh Chân</span></div><div class="words">
   <span class="ln">有些话平时没怎么说</span>
   <span class="ln">今天想认真地说给你听</span>
 </div></section>
 
 <style>
-.stage{position:relative;width:min(82vw,340px);height:min(112vw,440px);display:grid;place-items:center}
+.stage{position:relative;width:min(88vw,360px);height:min(116vw,460px);display:grid;place-items:center}
 .stage::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle,rgba(240,205,140,.22),transparent 60%);animation:aura 5s ease-in-out infinite;pointer-events:none}
 @keyframes aura{50%{transform:scale(1.12);opacity:.7}}
 .env{position:absolute;left:0;right:0;top:50%;aspect-ratio:1.45;transform:translateY(-30%);perspective:900px;transition:transform 1.4s cubic-bezier(.5,0,.2,1) 1.3s,opacity 1s ease 1.5s}
@@ -123,12 +131,19 @@ background:radial-gradient(circle at 34% 30%,#fff0c0,#e0b45a 38%,#a87a2c 72%,#6e
 .open .pp{transform:translateY(-50%)}
 .open .seal{transform:scale(.4);opacity:0}
 .open .env{transform:translateY(40%) scale(.9);opacity:0}
-.card{position:absolute;inset:8% 0;z-index:5;display:flex;align-items:center;justify-content:center;padding:28px 18px;border-radius:4px;
-background:radial-gradient(120% 90% at 50% 0%,#fffaf0,#f2e7cf 70%,#e6d6b6);color:#3b2f27;box-shadow:0 40px 80px -24px rgba(0,0,0,.85),0 0 90px rgba(240,210,150,.25);
-opacity:0;transform:translateY(60px) scale(.9);transition:opacity 1.2s ease 1.7s,transform 1.6s cubic-bezier(.2,.7,.2,1) 1.7s}
-.card::after{content:"";position:absolute;inset:12px;border:1px solid rgba(160,120,70,.28);border-radius:2px;pointer-events:none}
+.card{position:absolute;inset:7% 0;z-index:5;display:flex;align-items:center;justify-content:center;padding:34px 18px;border-radius:3px;color:#3a2c22;
+background:radial-gradient(140% 100% at 50% 40%,transparent 55%,rgba(150,105,50,.16)),repeating-linear-gradient(0deg,rgba(150,110,60,.035) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(150,110,60,.02) 0 1px,transparent 1px 7px),linear-gradient(170deg,#fffaf0,#f5ead3 60%,#ecdcbc);
+box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 50px 90px -30px rgba(0,0,0,.9),0 18px 30px -18px rgba(60,30,0,.6),0 0 100px rgba(240,200,140,.28);
+opacity:0;transform:translateY(60px) scale(.9) rotate(-1deg);transition:opacity 1.2s ease 1.7s,transform 1.8s cubic-bezier(.2,.7,.2,1) 1.7s;pointer-events:none}
+.card::before,.card::after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(176,134,66,.55);border-radius:1px}
+.card::before{inset:11px}.card::after{inset:15px;border-width:.5px;border-color:rgba(176,134,66,.4)}
+.card .cn{position:absolute;width:30px;height:30px;stroke:#b4874a;fill:none;stroke-width:1;opacity:.85}
+.card .c1{left:19px;top:19px}.card .c2{right:19px;top:19px;transform:scaleX(-1)}.card .c3{left:19px;bottom:19px;transform:scaleY(-1)}.card .c4{right:19px;bottom:19px;transform:scale(-1)}
+.card .em{position:absolute;left:50%;bottom:24px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe6b0,#d0a052 50%,#8f6524);box-shadow:0 1px 3px rgba(80,40,0,.4);display:grid;place-items:center}
+.card .em svg{width:11px;height:11px}
 .open .card{opacity:1;transform:none}
-.card .words{text-shadow:none;font-size:clamp(15px,4.3vw,22px);line-height:2.3;letter-spacing:.06em;white-space:nowrap}
+.card .ln{text-shadow:none}
+.card .words{text-shadow:0 1px 0 rgba(255,255,255,.6);color:#3a2c22;font-size:clamp(16px,4.8vw,23px);line-height:2.35;letter-spacing:.05em;white-space:nowrap}
 </style>
 
 <!-- 第二幕 心意 -->
@@ -138,7 +153,7 @@ opacity:0;transform:translateY(60px) scale(.9);transition:opacity 1.2s ease 1.7s
       <i class="bk"></i><i class="pp"></i><i class="fr"></i><i class="fl"></i>
       <button class="seal" id="seal" aria-label="打开信封"><svg viewBox="0 0 24 24" fill="none" stroke="#7a5418" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
     </div>
-    <div class="card"><div class="words">
+    <div class="card"><svg class="cn c1" viewBox="0 0 30 30"><path d="M1 29V12C1 6 6 1 12 1h17M5 29V14c0-5 4-9 9-9h15M1 1h3v3H1z"/></svg><svg class="cn c2" viewBox="0 0 30 30"><path d="M1 29V12C1 6 6 1 12 1h17M5 29V14c0-5 4-9 9-9h15M1 1h3v3H1z"/></svg><svg class="cn c3" viewBox="0 0 30 30"><path d="M1 29V12C1 6 6 1 12 1h17M5 29V14c0-5 4-9 9-9h15M1 1h3v3H1z"/></svg><svg class="cn c4" viewBox="0 0 30 30"><path d="M1 29V12C1 6 6 1 12 1h17M5 29V14c0-5 4-9 9-9h15M1 1h3v3H1z"/></svg><span class="em"><svg viewBox="0 0 24 24" fill="none" stroke="#6e4c18" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div class="words">
       <span class="ln">其实我想要的很简单</span>
       <span class="ln">就是希望以后我们能好好在一起</span>
       <span class="ln">每天都开开心心的</span>
@@ -147,10 +162,10 @@ opacity:0;transform:translateY(60px) scale(.9);transition:opacity 1.2s ease 1.7s
 </section>
 
 <style>
-#s2,#s3{justify-content:flex-start;padding-top:calc(var(--st) + 15vh)}
+#s2,#s3{justify-content:flex-start;padding-top:calc(var(--st) + 11vh)}
 #s2 .words{text-shadow:0 1px 3px rgba(40,30,80,.55),0 2px 26px rgba(40,30,90,.7)}
 #s4{justify-content:flex-end;padding-bottom:calc(var(--sb) + 64px)}
-#s4 .words{font-size:clamp(20px,5.6vw,28px);position:relative}
+#s4 .words{font-size:clamp(22px,6.2vw,31px);position:relative}
 #s4 .fin{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center}
 #s4 .fin .ln{font-size:1.06em;white-space:nowrap}
 #s4 .fin .ln:last-child{color:#f6dca6}
@@ -361,36 +376,40 @@ const S = [
   /* 2 未来：粉紫色海边日落 */
   {
     init() {
-      this.hz = H * .56; this.sand = H * .86; this.sx = W * .64;
+      this.hz = H * .62; this.sand = H * .88; this.sx = W * .64;
       this.cl = Array.from({ length: 8 }, (_, i) => ({ x: rnd(0, W), y: this.hz * rnd(.18, .9), r: rnd(40, 90), v: rnd(3, 8), c: i % 3 === 0 ? 'rgba(170,150,220,A)' : 'rgba(255,190,200,A)' }));
       this.gl = Array.from({ length: 150 }, () => { const d = Math.pow(Math.random(), 1.4); const near = Math.random() < .45; return { x: near ? this.sx + rnd(-1, 1) * (10 + d * W * .3) : rnd(0, W), d, p: rnd(0, TAU), s: rnd(.8, 2.2), b: rnd(1, 3) }; });
       this.fg = bokehSet(6, ['rgba(255,200,220,A)', 'rgba(255,220,170,A)'], 50, 110);
     },
     draw(x, t, dt) {
-      const hz = this.hz, sr = Math.min(W, H) * .075, k = ease(clamp(sceneT / 9)), sx = this.sx + cam.x * .2;
+      const hz = this.hz, sr = Math.min(W, H) * .065, k = ease(clamp(sceneT / 9)), sx = this.sx + cam.x * .2;
       const A = ['#4c69ab', '#9690cc', '#e6a8b6', '#ffd2a8', '#ffe8cc'], B = ['#5a66ab', '#ad8cc2', '#f2a596', '#ffc887', '#ffe2b4'];
-      skyGrad(x, [0, .3, .47, .54, .56].map((o, i) => [o, mix(A[i], B[i], k)]).concat([[1, '#2c2f78']]));
+      skyGrad(x, [0, .3, .47, .54, .56].map((o, i) => [o * 1.1, mix(A[i], B[i], k)]).concat([[1, '#2c2f78']]));
       glow(x, sx, hz - sr, Math.max(W, H) * (.45 + .1 * k), 'rgba(255,210,165,A)', .4);
       for (const c of this.cl) { c.x += c.v * dt; if (c.x - c.r * 3 > W) c.x = -c.r * 3; ell(x, c.x + cam.x * .2, c.y, 3.4, .5, c.r, c.c, .38); }
-      const sy = hz - sr * (.9 - .5 * k);
+      const sy = hz - sr * (.7 - .5 * k);
       x.save(); x.beginPath(); x.rect(0, 0, W, hz); x.clip();
       x.globalCompositeOperation = 'lighter';
       x.save(); x.translate(sx, sy); x.rotate(t * .03);
-      for (let i = 0; i < 14; i++) { x.rotate(TAU / 14); const L = Math.max(W, H) * .6, a = .05 + .04 * Math.sin(t * .7 + i * 2.3); const lg = x.createLinearGradient(0, 0, L, 0); lg.addColorStop(0, 'rgba(255,240,210,' + a + ')'); lg.addColorStop(1, 'rgba(255,240,210,0)'); x.fillStyle = lg; x.beginPath(); x.moveTo(0, 0); x.lineTo(L, -L * .025); x.lineTo(L, L * .025); x.fill(); }
+      for (let i = 0; i < 14; i++) { x.rotate(TAU / 14); const L = Math.max(W, H) * .55, a = .025 + .02 * Math.sin(t * .7 + i * 2.3); const lg = x.createLinearGradient(0, 0, L, 0); lg.addColorStop(0, 'rgba(255,240,210,' + a + ')'); lg.addColorStop(1, 'rgba(255,240,210,0)'); x.fillStyle = lg; x.beginPath(); x.moveTo(0, 0); x.lineTo(L, -L * .025); x.lineTo(L, L * .025); x.fill(); }
       x.restore();
-      glow(x, sx, sy, sr * 2.6, 'rgba(255,240,210,A)', .7); x.fillStyle = '#fffaf0'; x.beginPath(); x.arc(sx, sy, sr, 0, TAU); x.fill();
+      glow(x, sx, sy, sr * 3.2, 'rgba(255,225,180,A)', .65); { const sg2 = x.createRadialGradient(sx, sy - sr * .2, 0, sx, sy, sr); sg2.addColorStop(0, '#fffdf6'); sg2.addColorStop(.6, '#fff0d2'); sg2.addColorStop(1, 'rgba(255,214,160,.85)'); x.fillStyle = sg2; x.beginPath(); x.ellipse(sx, sy, sr, sr * .96, 0, 0, TAU); x.fill(); }
       x.restore();
       [[.45, 10, '255,190,230', .14], [.85, 24, '200,190,255', .08], [1.25, 7, '255,230,200', .16]].forEach(([q, r, c, a]) => glow(x, sx + (W / 2 - sx) * q * 2, sy + (H * .55 - sy) * q * 2, r, 'rgba(' + c + ',A)', a));
       x.globalCompositeOperation = 'source-over';
       const sea = x.createLinearGradient(0, hz, 0, this.sand); sea.addColorStop(0, mix('#b7a4d8', '#d8a8c0', k)); sea.addColorStop(.35, '#7678c8'); sea.addColorStop(1, '#4048a4');
       x.fillStyle = sea; x.fillRect(0, hz, W, this.sand - hz + 30);
       ell(x, sx, hz + 2, 5, .12, W * .35, 'rgba(255,230,220,A)', .5);
-      for (let i = 0; i < 9; i++) {
-        const d = (i + 1) / 9, base = hz + (this.sand - hz) * Math.pow(d, 1.5), amp = 1 + i * 2;
-        x.fillStyle = 'rgba(' + Math.round(150 - 90 * d) + ',' + Math.round(140 - 75 * d) + ',' + Math.round(215 - 45 * d) + ',' + (.3 + .35 * d) + ')';
-        const wv = X => base + Math.sin(X * .011 / (1 + i * .12) + t * (.55 + i * .08) + i * 1.7) * amp + Math.sin(X * .03 + t * 1.1 + i) * amp * .35;
-        x.beginPath(); x.moveTo(-10, this.sand + 40); for (let X = -10; X <= W + 10; X += 10) x.lineTo(X, wv(X)); x.lineTo(W + 10, this.sand + 40); x.fill();
-        x.strokeStyle = 'rgba(255,210,230,' + (.1 + .12 * (1 - d)) + ')'; x.lineWidth = 1; x.beginPath(); for (let X = -10; X <= W + 10; X += 10) x.lineTo(X, wv(X)); x.stroke();
+      { const hzg = x.createLinearGradient(0, hz - 18, 0, hz + 40); hzg.addColorStop(0, 'rgba(255,225,220,0)'); hzg.addColorStop(.35, 'rgba(255,225,220,.35)'); hzg.addColorStop(1, 'rgba(255,225,220,0)'); x.fillStyle = hzg; x.fillRect(0, hz - 18, W, 58); }
+      for (let j = 0; j < 46; j++) {
+        const d = (j + 1) / 46, base = hz + (this.sand - hz) * Math.pow(d, 1.9), amp = .4 + d * 5, fr = .045 / (.3 + d), sp = .5 + d * .9;
+        const wv = X => base + Math.sin(X * fr + t * sp + j * 1.9) * amp + Math.sin(X * fr * 2.7 - t * sp * 1.3 + j) * amp * .35;
+        x.strokeStyle = 'rgba(38,40,112,' + (.08 + .26 * d) + ')'; x.lineWidth = .6 + d * 2.6;
+        x.beginPath(); for (let X = -10; X <= W + 10; X += 12) x.lineTo(X, wv(X) + amp * .7); x.stroke();
+        const a = .07 + .26 * (1 - d), hg = x.createLinearGradient(0, 0, W, 0);
+        hg.addColorStop(0, 'rgba(255,205,225,' + a * .35 + ')'); hg.addColorStop(clamp(sx / W - .15), 'rgba(255,215,225,' + a * .5 + ')'); hg.addColorStop(clamp(sx / W), 'rgba(255,238,212,' + a + ')'); hg.addColorStop(clamp(sx / W + .15), 'rgba(255,215,225,' + a * .5 + ')'); hg.addColorStop(1, 'rgba(255,205,225,' + a * .35 + ')');
+        x.strokeStyle = hg; x.lineWidth = .5 + d * 1.3;
+        x.beginPath(); for (let X = -10; X <= W + 10; X += 12) x.lineTo(X, wv(X)); x.stroke();
       }
       x.globalCompositeOperation = 'lighter';
       for (let i = 0; i < 120; i++) {
@@ -403,6 +422,8 @@ const S = [
       x.globalCompositeOperation = 'source-over';
       const sd = this.sand, sg = x.createLinearGradient(0, sd, 0, H); sg.addColorStop(0, '#d8b2b6'); sg.addColorStop(1, '#b89390');
       x.fillStyle = sg; x.fillRect(0, sd, W, H - sd);
+      { const wet = x.createLinearGradient(0, sd, 0, sd + H * .08); wet.addColorStop(0, 'rgba(250,200,190,.55)'); wet.addColorStop(1, 'rgba(250,200,190,0)'); x.fillStyle = wet; x.fillRect(0, sd, W, H * .08); glow(x, sx, sd + H * .03, W * .25, 'rgba(255,230,200,A)', .25); }
+      { const reach2 = Math.sin(t * .55 + 2.4), fy2 = X => sd + 2 + (reach2 * .5 + .5) * H * .03 + Math.sin(X * .025 - t * .8) * 3; x.fillStyle = 'rgba(160,160,225,.35)'; x.beginPath(); x.moveTo(-10, sd - 4); for (let X = -10; X <= W + 10; X += 8) x.lineTo(X, fy2(X)); x.lineTo(W + 10, sd - 4); x.fill(); x.strokeStyle = 'rgba(255,250,252,' + (.35 + .25 * reach2) + ')'; x.lineWidth = 1; x.beginPath(); for (let X = -10; X <= W + 10; X += 8) x.lineTo(X, fy2(X)); x.stroke(); }
       const reach = Math.sin(t * .55), fy = X => sd + 6 + (reach * .5 + .5) * H * .05 + Math.sin(X * .02 + t * .9) * 4 + Math.sin(X * .055 - t * .7) * 2.5;
       x.fillStyle = 'rgba(150,150,220,.55)'; x.beginPath(); x.moveTo(-10, sd - 4); for (let X = -10; X <= W + 10; X += 8) x.lineTo(X, fy(X)); x.lineTo(W + 10, sd - 4); x.fill();
       x.fillStyle = 'rgba(255,235,240,.18)'; x.beginPath(); for (let X = -10; X <= W + 10; X += 8) x.lineTo(X, fy(X) + 3); for (let X = W + 10; X >= -10; X -= 8) x.lineTo(X, fy(X) + 14 + Math.sin(X * .04) * 4); x.fill();
@@ -413,31 +434,29 @@ const S = [
   /* 3 珍惜：紫色暮光花海、蝴蝶、萤火虫 */
   {
     init() {
-      this.hz = H * .6; this.st = makeStars(Math.min(150, W * H / 4200), .5); this.moon = [W * .8, H * .47, Math.min(W, H) * .045];
+      this.hz = H * .6; this.st = makeStars(Math.min(150, W * H / 4200), .5); this.moon = [W * .86, H * .53, Math.min(W, H) * .04];
       this.h1 = ridge(2, this.hz + 2, H * .06, 24); this.h2 = ridge(6, this.hz + 14, H * .035, 18);
       this.lav = Array.from({ length: Math.round(320 * W / 400) }, () => ({ x: rnd(-5, W + 5), y: rnd(this.hz + 12, H * .8), h: 0, c: pick(['#9b7ad8', '#b48ee6', '#7d64c4', '#c9a6f0']), p: rnd(0, TAU) })).sort((a, b) => a.y - b.y);
       this.lav.forEach(l => l.h = 4 + (l.y - this.hz) / (H * .2) * 14);
-      this.rose = Array.from({ length: Math.round(46 * W / 400) }, () => ({ x: rnd(-10, W + 10), y: rnd(H * .78, H * .96), s: 0, c: pick(['#ef7f9c', '#d8405e', '#f5eaee', '#8a90e6', '#c48ae0', '#ffb3c4']), p: rnd(0, TAU) })).sort((a, b) => a.y - b.y);
+      this.rose = Array.from({ length: Math.round(40 * W / 400) }, () => ({ x: rnd(-10, W + 10), y: rnd(H * .78, H * .97), s: 0, c: pick(['#e7a3b6', '#c86a82', '#f2e6ea', '#a4a6dc', '#c7a0d8', '#f3c6cf']), n: Math.random() < .5 ? 5 : 6, p: rnd(0, TAU) })).sort((a, b) => a.y - b.y);
       this.rose.forEach(r => r.s = 6 + (r.y - H * .78) / (H * .18) * 9);
-      this.ff = Array.from({ length: W < 600 ? 40 : 60 }, () => ({ x: rnd(0, W), y: rnd(H * .4, H * .95), p: rnd(0, TAU), q: rnd(0, TAU), z: rnd(.5, 1.2), b: rnd(.8, 1.8) }));
-      this.bf = Array.from({ length: 4 }, (_, i) => ({ x: rnd(0, W), by: H * rnd(.3, .7), v: rnd(14, 24) * (i % 2 ? -1 : 1), p: rnd(0, TAU), s: rnd(11, 15), glowy: i === 0 }));
-      this.pt = Array.from({ length: W < 600 ? 16 : 24 }, () => this.np(true));
+      this.ff = Array.from({ length: W < 600 ? 18 : 26 }, () => ({ x: rnd(0, W), y: rnd(H * .4, H * .95), p: rnd(0, TAU), q: rnd(0, TAU), z: rnd(.5, 1.2), b: rnd(.8, 1.8) }));
+      this.bf = Array.from({ length: 2 }, (_, i) => ({ x: rnd(0, W), by: H * rnd(.5, .72), v: rnd(14, 22) * (i % 2 ? -1 : 1), p: rnd(0, TAU), s: rnd(8, 10), glowy: false }));
+      this.pt = Array.from({ length: W < 600 ? 30 : 44 }, () => this.np(true));
       this.big = Array.from({ length: 3 }, () => ({ x: rnd(-200, W), y: rnd(H * .2, H * .9), s: rnd(26, 44), v: rnd(40, 70), r: rnd(0, TAU), f: rnd(0, TAU) }));
       this.fg = Array.from({ length: 4 }, (_, i) => ({ x: i < 2 ? rnd(-.05, .2) * W : rnd(.8, 1.05) * W, y: H * rnd(.88, 1.02), r: rnd(50, 90), c: pick(['rgba(240,120,160,A)', 'rgba(255,190,140,A)', 'rgba(180,120,230,A)']), p: rnd(0, TAU) }));
     },
-    np(any) { const z = rnd(.4, 1); return { x: any ? rnd(0, W) : rnd(-60, -10), y: any ? rnd(0, H) : rnd(-20, H * .7), s: 4 + z * 6, vx: 24 + z * 38, vy: 8 + z * 15, r: rnd(0, TAU), vr: rnd(-1, 1), f: rnd(0, TAU), vf: rnd(1, 2.5), a: .4 + z * .45 }; },
+    np(any) { const z = rnd(.4, 1); return { x: any ? rnd(0, W) : rnd(-60, -10), y: any ? rnd(0, H) : rnd(-20, H * .7), s: 4 + z * 6, vx: 24 + z * 38, vy: 8 + z * 15, r: rnd(0, TAU), vr: rnd(-1, 1), f: rnd(0, TAU), vf: rnd(1, 2.5), a: .4 + z * .45, c: pick(['#f6d4e0', '#f3c2d0', '#fbe8ee', '#e9c4dc']) }; },
     draw(x, t, dt) {
       skyGrad(x, [[0, '#131943'], [.28, '#33306f'], [.46, '#7e5fa2'], [.56, '#dc9aa6'], [.6, '#f5c39a'], [1, '#120c22']]);
       drawStars(x, this.st, t, .8, .12);
       const [mx, my, mr] = this.moon, MX = mx + cam.x * .1;
-      glow(x, MX, my, mr * 7, 'rgba(255,240,220,A)', .25);
+      glow(x, MX, my, mr * 5, 'rgba(255,240,220,A)', .18);
       x.save(); x.beginPath(); x.arc(MX, my, mr, 0, TAU); x.clip();
       x.fillStyle = '#fff6e6'; x.beginPath(); x.arc(MX, my, mr, 0, TAU); x.arc(MX - mr * .42, my - mr * .22, mr * .9, 0, TAU, true); x.fill(); x.restore();
       glow(x, W * .3, this.hz, W * .7, 'rgba(255,190,150,A)', .3);
       fillRidge(x, this.h1, '#43356f', .25);
-      const tx = W * .26 + cam.x * .3, ty = this.hz + 6; x.fillStyle = '#2a2050';
-      x.fillRect(tx - 2, ty - 26, 4, 26); [[0, -40, 22], [-16, -30, 15], [16, -32, 16], [-6, -52, 14], [10, -50, 13]].forEach(([a, b, r]) => { x.beginPath(); x.arc(tx + a, ty + b, r, 0, TAU); x.fill(); });
-      fillRidge(x, this.h2, '#30285c', .45);
+            fillRidge(x, this.h2, '#30285c', .45);
       const gg = x.createLinearGradient(0, this.hz, 0, H); gg.addColorStop(0, '#4a3a80'); gg.addColorStop(.5, '#2a1f50'); gg.addColorStop(1, '#0e0a1c');
       x.fillStyle = gg; x.fillRect(0, this.hz + 12, W, H);
       x.lineCap = 'round';
@@ -448,19 +467,30 @@ const S = [
       }
       x.globalAlpha = 1;
       for (const r of this.rose) {
-        const sw = Math.sin(t * .9 + r.x * .01 + r.p) * r.s * .5, X = r.x + cam.x + sw, Y = r.y - r.s * 2.2;
-        x.strokeStyle = '#1e2a2a'; x.lineWidth = Math.max(1, r.s * .14); x.beginPath(); x.moveTo(r.x + cam.x, r.y + r.s); x.quadraticCurveTo(r.x + cam.x, r.y, X, Y); x.stroke();
-        x.fillStyle = '#1f3030'; x.beginPath(); x.ellipse(X - r.s * .9, Y + r.s * 1.1, r.s * .7, r.s * .3, -.5, 0, TAU); x.fill();
-        const rg = x.createRadialGradient(X - r.s * .2, Y - r.s * .2, 0, X, Y, r.s); rg.addColorStop(0, '#fff3f5'); rg.addColorStop(.35, r.c); rg.addColorStop(1, mix(r.c.length === 7 ? r.c : '#d8405e', '#2a1030', .45));
-        x.fillStyle = rg; x.beginPath(); x.arc(X, Y, r.s, 0, TAU); x.fill();
-        x.strokeStyle = 'rgba(80,20,40,.35)'; x.lineWidth = .8; x.beginPath(); x.arc(X, Y, r.s * .55, r.p, r.p + 4.2); x.stroke(); x.beginPath(); x.arc(X, Y, r.s * .28, r.p + 2, r.p + 6); x.stroke();
+        const sw = Math.sin(t * .9 + r.x * .01 + r.p) * r.s * .5, X = r.x + cam.x + sw, Y = r.y - r.s * 2.4;
+        x.strokeStyle = 'rgba(28,40,40,.9)'; x.lineWidth = Math.max(1, r.s * .1); x.beginPath(); x.moveTo(r.x + cam.x, r.y + r.s); x.quadraticCurveTo(r.x + cam.x, r.y, X, Y); x.stroke();
+        x.fillStyle = 'rgba(30,46,44,.9)'; x.beginPath(); x.ellipse(X - r.s * .8, Y + r.s * 1.3, r.s * .6, r.s * .18, -.6, 0, TAU); x.fill();
+        for (let q = 0; q < r.n; q++) {
+          const a = r.p + q / r.n * TAU + Math.sin(t * .8 + r.p) * .05;
+          x.save(); x.translate(X + Math.cos(a) * r.s * .42, Y + Math.sin(a) * r.s * .3); x.rotate(a + Math.PI / 2); x.scale(.62, 1);
+          const pg = x.createLinearGradient(0, -r.s * .6, 0, r.s * .6); pg.addColorStop(0, r.c); pg.addColorStop(1, mix(r.c, '#fff6f2', .55));
+          x.fillStyle = pg; x.globalAlpha = .92; petalPath(x, r.s * .58); x.fill(); x.restore();
+        }
+        x.globalAlpha = 1; x.fillStyle = '#d8b25e'; x.beginPath(); x.arc(X, Y, r.s * .14, 0, TAU); x.fill();
       }
+      x.globalCompositeOperation = 'lighter';
+      x.save(); x.translate(MX, my);
+      for (let i = 0; i < 6; i++) { const ang = 1.95 + i * .1 + Math.sin(t * .2 + i) * .02, L = H * .9, a = .025 + .015 * Math.sin(t * .4 + i * 1.3); x.rotate(0); const lg = x.createLinearGradient(0, 0, Math.cos(ang) * L, Math.sin(ang) * L); lg.addColorStop(0, 'rgba(235,225,255,' + a + ')'); lg.addColorStop(1, 'rgba(235,225,255,0)'); x.fillStyle = lg; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(ang - .03) * L, Math.sin(ang - .03) * L); x.lineTo(Math.cos(ang + .03) * L, Math.sin(ang + .03) * L); x.fill(); }
+      x.restore();
+      ell(x, W / 2, this.hz + 24, 5, .28, W * .5, 'rgba(230,200,240,A)', .16);
+      ell(x, ((t * 18) % (W + 500)) - 250, H * .82, 3, .5, W * .3, 'rgba(255,215,200,A)', .07);
+      x.globalCompositeOperation = 'source-over';
       x.globalCompositeOperation = 'lighter';
       for (const f of this.ff) {
         f.x += Math.sin(t * .4 + f.p) * 14 * dt * f.z; f.y += Math.cos(t * .33 + f.q) * 10 * dt * f.z;
         if (f.x < -10) f.x = W + 10; if (f.x > W + 10) f.x = -10;
         const a = Math.pow(Math.max(0, Math.sin(t * f.b + f.p)), 2);
-        glow(x, f.x, f.y, 10 * f.z, 'rgba(255,205,110,A)', .6 * a); x.fillStyle = 'rgba(255,245,210,' + a + ')'; x.beginPath(); x.arc(f.x, f.y, 1.2 * f.z, 0, TAU); x.fill();
+        glow(x, f.x, f.y, 4 * f.z, 'rgba(255,215,140,A)', .4 * a); x.fillStyle = 'rgba(255,245,210,' + a + ')'; x.beginPath(); x.arc(f.x, f.y, 1.2 * f.z, 0, TAU); x.fill();
       }
       x.globalCompositeOperation = 'source-over';
       for (const b of this.bf) {
@@ -473,10 +503,9 @@ const S = [
         p.x += p.vx * dt + Math.sin(t + p.f) * 10 * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.f += p.vf * dt;
         if (p.x > W + 30 || p.y > H + 30) Object.assign(p, this.np(false));
         x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, .25 + .75 * Math.abs(Math.cos(p.f)));
-        x.globalAlpha = p.a; x.fillStyle = '#f6d4e0'; petalPath(x, p.s); x.fill(); x.restore();
+        x.globalAlpha = p.a; { const pg = x.createLinearGradient(0, -p.s, 0, p.s); pg.addColorStop(0, '#fff4f6'); pg.addColorStop(1, p.c); x.fillStyle = pg; } petalPath(x, p.s); x.fill(); x.strokeStyle = 'rgba(200,120,150,.25)'; x.lineWidth = .6; x.beginPath(); x.moveTo(0, -p.s * .7); x.lineTo(0, p.s * .6); x.stroke(); x.restore();
       }
       x.globalAlpha = 1;
-      for (const f of this.fg) glow(x, f.x + cam.x * 2, f.y, f.r, f.c, .22 + .06 * Math.sin(t + f.p));
       for (const b of this.big) {
         b.x += b.v * dt; b.y += Math.sin(t * .7 + b.f) * 14 * dt + 8 * dt; b.r += dt * .5; b.f += dt;
         if (b.x > W + 120) { b.x = rnd(-260, -80); b.y = rnd(H * .2, H * .9); }
@@ -519,6 +548,8 @@ const S = [
       glow(x, cx0, cy0, Math.min(W, H) * (.42 + .12 * climax), 'rgba(255,175,90,A)', (.12 + .14 * climax) * form);
       glow(x, cx0, cy0, Math.min(W, H) * .24, 'rgba(255,200,110,A)', .32 * form);
       ell(x, cx0, hz, 4, .25, W * .3, 'rgba(255,190,110,A)', .25 * form);
+      ell(x, cx0 - 10 * k * Math.sin(t * .3), cy0 - 2 * k, 1.3, 1, Math.min(W, H) * .14, 'rgba(255,140,130,A)', .08 * form);
+      ell(x, cx0 + 8 * k * Math.sin(t * .27), cy0 + 3 * k, 1, 1.2, Math.min(W, H) * .12, 'rgba(140,150,255,A)', .05 * form);
       const tipY = cy0 + 16 * k;
       for (const r of this.rise) {
         r.u += r.v * dt * form; if (r.u > 1) r.u -= 1;
@@ -536,6 +567,7 @@ const S = [
         const r = p.r * (.7 + .5 * depth);
         x.fillStyle = 'rgba(' + p.col + ',' + a + ')'; x.beginPath(); x.arc(px, py, r, 0, TAU); x.fill();
         if (p.r > 1.35) { x.fillStyle = 'rgba(255,210,140,' + a * .15 + ')'; x.beginPath(); x.arc(px, py, r * 4, 0, TAU); x.fill(); }
+        if (p.r > 1.55 && e > .95 && Math.sin(t * 2.6 + p.p * 7) > .985) { x.fillStyle = 'rgba(255,246,225,' + a + ')'; star4(x, px, py, 7 + p.r * 2); glow(x, px, py, 14, 'rgba(255,220,160,A)', .35 * a); }
         if (i % 2 === 0 && py < hz) refl.push(px, py, r, a, p.col);
       }
       if (form > 0) for (const o of this.orb) {
@@ -627,7 +659,8 @@ const show = el => el.classList.add('v');
 const EV = [];
 function at_(time, fn) { EV.push([time, fn]); }
 // 第一幕 0s
-lines('#s0').forEach((l, i) => at_([2.8, 5.6][i], () => show(l)));
+lines('#s0').forEach((l, i) => at_([1, 4.7, 6.6][i], () => show(l)));
+at_(1.6, () => { const r = document.querySelector('.name').getBoundingClientRect(); for (let i = 0; i < 6; i++) setTimeout(() => spark(r.left + r.width * (.1 + i * .16), r.top + r.height * .5, 7), i * 260); });
 // 第二幕 11.25s
 at_(BAR * 3, () => go(1)); at_(BAR * 3 + 1.2, () => openEnv());
 lines('#s1').forEach((l, i) => at_(BAR * 3 + [4.2, 6.1, 8][i], () => show(l)));
@@ -641,7 +674,7 @@ at_(BAR * 12 + 4.2, () => spark(W / 2, H * .33, 50, true));
 at_(BAR * 15 + .4, () => $('#w4').parentNode.classList.add('fading'));
 at_(BAR * 15 + .4, () => { $('#w4').style.transition = 'opacity 2.4s ease,filter 2.4s ease'; $('#w4').style.opacity = 0; $('#w4').style.filter = 'blur(8px)'; });
 lines('#fin').forEach((l, i) => at_(BAR * 16 + [0, 1.9, 3.75][i], () => show(l)));
-at_(BAR * 16 + 8, () => { $('#again').classList.add('v'); ended = true; });
+at_(BAR * 16 + 8, () => { ended = true; });
 EV.sort((a, b) => a[0] - b[0]);
 
 /* ================= 场景切换 ================= */
