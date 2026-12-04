@@ -29,8 +29,14 @@ button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 <body>
 
 <style>
-.layer{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 2.6s ease}
+.layer{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 2.6s ease,transform 2.6s ease;will-change:opacity,transform}
 .layer.show{opacity:1}
+.veil{position:fixed;inset:-10%;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 46%,rgba(255,238,205,.55),rgba(255,214,160,.18) 35%,transparent 65%)}
+.veil.go{animation:veil 2.8s ease-in-out}
+@keyframes veil{0%{opacity:0;transform:scale(.8)}45%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.grain{position:fixed;inset:-50%;z-index:5;pointer-events:none;opacity:.045;animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.lb{position:fixed;left:0;right:0;height:calc(var(--st) + 6px);top:0;z-index:5;pointer-events:none;background:linear-gradient(rgba(0,0,0,.5),transparent)}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(125% 95% at 50% 48%,transparent 52%,rgba(0,0,0,.5))}
 .ui{position:fixed;z-index:7;top:calc(var(--st) + 14px);right:14px;display:flex;gap:10px;opacity:0;transition:opacity 1.5s}
@@ -68,12 +74,16 @@ padding:calc(var(--st) + 72px) 26px calc(var(--sb) + 60px);visibility:hidden;poi
 .words.out{opacity:0;filter:blur(8px)}
 .ln{display:block;opacity:0;filter:blur(10px);transform:translateY(14px);transition:opacity 1.6s ease,filter 1.9s ease,transform 2.2s cubic-bezier(.2,.7,.2,1)}
 .ln.v{opacity:1;filter:blur(0);transform:none}
+.scene:not(#s1) .ln.v{animation:lglow 3.2s ease-out}
+@keyframes lglow{0%{text-shadow:0 0 22px rgba(255,222,165,.95),0 0 6px rgba(255,236,200,.8)}100%{text-shadow:0 2px 22px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.35)}}
 </style>
 
 <canvas class="layer" id="la"></canvas>
 <canvas class="layer" id="lb"></canvas>
 <div class="vig"></div>
+<div class="veil" id="veil"></div>
 <canvas id="fx"></canvas>
+<div class="grain" id="grain"></div>
 
 <div class="ui" id="ui">
   <button class="ic" id="replay" aria-label="重新播放"><svg viewBox="0 0 24 24" fill="none" stroke="#e0bf80" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
@@ -412,6 +422,7 @@ const S = [
       this.ff = Array.from({ length: W < 600 ? 40 : 60 }, () => ({ x: rnd(0, W), y: rnd(H * .4, H * .95), p: rnd(0, TAU), q: rnd(0, TAU), z: rnd(.5, 1.2), b: rnd(.8, 1.8) }));
       this.bf = Array.from({ length: 4 }, (_, i) => ({ x: rnd(0, W), by: H * rnd(.3, .7), v: rnd(14, 24) * (i % 2 ? -1 : 1), p: rnd(0, TAU), s: rnd(11, 15), glowy: i === 0 }));
       this.pt = Array.from({ length: W < 600 ? 16 : 24 }, () => this.np(true));
+      this.big = Array.from({ length: 3 }, () => ({ x: rnd(-200, W), y: rnd(H * .2, H * .9), s: rnd(26, 44), v: rnd(40, 70), r: rnd(0, TAU), f: rnd(0, TAU) }));
       this.fg = Array.from({ length: 4 }, (_, i) => ({ x: i < 2 ? rnd(-.05, .2) * W : rnd(.8, 1.05) * W, y: H * rnd(.88, 1.02), r: rnd(50, 90), c: pick(['rgba(240,120,160,A)', 'rgba(255,190,140,A)', 'rgba(180,120,230,A)']), p: rnd(0, TAU) }));
     },
     np(any) { const z = rnd(.4, 1); return { x: any ? rnd(0, W) : rnd(-60, -10), y: any ? rnd(0, H) : rnd(-20, H * .7), s: 4 + z * 6, vx: 24 + z * 38, vy: 8 + z * 15, r: rnd(0, TAU), vr: rnd(-1, 1), f: rnd(0, TAU), vf: rnd(1, 2.5), a: .4 + z * .45 }; },
@@ -466,6 +477,14 @@ const S = [
       }
       x.globalAlpha = 1;
       for (const f of this.fg) glow(x, f.x + cam.x * 2, f.y, f.r, f.c, .22 + .06 * Math.sin(t + f.p));
+      for (const b of this.big) {
+        b.x += b.v * dt; b.y += Math.sin(t * .7 + b.f) * 14 * dt + 8 * dt; b.r += dt * .5; b.f += dt;
+        if (b.x > W + 120) { b.x = rnd(-260, -80); b.y = rnd(H * .2, H * .9); }
+        x.save(); x.translate(b.x, b.y); x.rotate(b.r); x.scale(1, .45 + .55 * Math.abs(Math.cos(b.f)));
+        for (let j = 0; j < 4; j++) { x.globalAlpha = .045; x.fillStyle = '#f7d6e2'; petalPath(x, b.s * (1.25 - j * .12)); x.fill(); }
+        x.restore();
+      }
+      x.globalAlpha = 1;
     }
   },
   /* 4 心愿：金色星光爱心与湖面倒影 */
@@ -484,16 +503,16 @@ const S = [
       });
       this.rise = Array.from({ length: 80 }, () => ({ u: Math.random(), o: rnd(-1, 1), v: rnd(.15, .35), s: rnd(.5, 1.4), p: rnd(0, TAU) }));
       this.orb = Array.from({ length: 60 }, () => ({ a: rnd(0, TAU), r: rnd(1.05, 1.5), v: rnd(.15, .4) * (Math.random() < .5 ? -1 : 1), y: rnd(-12, 12), s: rnd(.5, 1.2), p: rnd(0, TAU) }));
-      this.nt = 2;
+      this.nt = 2; this.fall = Array.from({ length: W < 600 ? 90 : 130 }, () => ({ x: rnd(0, W), y: rnd(-H, 0), v: rnd(18, 45), s: rnd(.6, 1.8), p: rnd(0, TAU), w: rnd(.5, 1.5) }));
     },
     draw(x, t, dt) {
-      const hz = this.hz;
+      const hz = this.hz, fin = ease(clamp((sceneT - 15) / 4));
       skyGrad(x, [[0, '#03061a'], [.35, '#0a1434'], [.5, '#1d2a52'], [.52, '#0c1430'], [1, '#03050d']]);
       for (const n of this.neb) ell(x, n.x + cam.x * .2, n.y, 2, .7, n.r, n.c, n.a);
       drawStars(x, this.st, t, .9, .2);
       this.nt -= dt; if (this.nt < 0) { addShower(Math.random() < .3); this.nt = rnd(1.5, 3); }
       drawShower(x, dt);
-      const T = sceneT, form = clamp((T - 3) / 1.5), k = this.k, f = 520, [cx0, cy0] = this.c;
+      const T = sceneT, form = clamp((T - 3) / 1.5), k = this.k, f = 520, cx0 = this.c[0], cy0 = this.c[1] - H * .025 * fin;
       const ry = .62 * Math.sin(t * .42), rx = .12 * Math.sin(t * .31), cy = Math.cos(ry), sy = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
       const br = 1 + .02 * Math.sin(t * 1.7), climax = clamp((T - 4) / 6) * (1 - .4 * clamp((T - 15) / 4));
       x.globalCompositeOperation = 'lighter';
@@ -537,6 +556,15 @@ const S = [
       }
       x.globalCompositeOperation = 'source-over';
       x.strokeStyle = 'rgba(255,210,150,' + .25 * form + ')'; x.lineWidth = 1; x.beginPath(); x.moveTo(cx0 - W * .25, hz + 2); x.lineTo(cx0 + W * .25, hz + 2); x.stroke();
+      if (fin > 0) {
+        x.globalCompositeOperation = 'lighter';
+        for (const p of this.fall) {
+          p.y += p.v * dt; p.x += Math.sin(t * p.w + p.p) * 8 * dt; if (p.y > H + 10) { p.y = -10; p.x = rnd(0, W); }
+          const a = fin * (.35 + .65 * Math.abs(Math.sin(t * 2.2 + p.p)));
+          x.fillStyle = 'rgba(255,222,160,' + a + ')'; if (p.s > 1.4) star4(x, p.x, p.y, p.s * 3); else { x.beginPath(); x.arc(p.x, p.y, p.s, 0, TAU); x.fill(); }
+        }
+        x.globalCompositeOperation = 'source-over';
+      }
     }
   }
 ];
@@ -551,6 +579,9 @@ function size() {
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(size, 150); });
 size();
 layers[0].scene = 0; layers[0].c.classList.add('show');
+{ const g = document.createElement('canvas'); g.width = g.height = 160; const gx = g.getContext('2d'), im = gx.createImageData(160, 160);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  gx.putImageData(im, 0, 0); $('#grain').style.background = 'url(' + g.toDataURL() + ')'; }
 
 /* ================= 触摸星光 ================= */
 const parts = [], rings = [];
@@ -620,7 +651,10 @@ function go(n) {
   scenes[cur].classList.remove('on'); cur = n; sceneT = 0;
   const back = layers[front], nl = layers[1 - front];
   nl.scene = n; S[n].init(); nl.c.style.zIndex = 1; back.c.style.zIndex = 0;
-  nl.c.classList.remove('show'); void nl.c.offsetWidth; nl.c.classList.add('show');
+  nl.c.style.transition = 'none'; nl.c.style.transform = 'scale(1.08)'; nl.c.classList.remove('show'); void nl.c.offsetWidth;
+  nl.c.style.transition = 'opacity 2.6s ease,transform 15s cubic-bezier(.2,.6,.3,1)'; nl.c.classList.add('show'); nl.c.style.transform = 'scale(1)';
+  back.c.style.transition = 'opacity 2.6s ease,transform 2.8s ease-in'; back.c.style.transform = 'scale(1.05)';
+  const v = $('#veil'); v.classList.remove('go'); void v.offsetWidth; v.classList.add('go');
   front = 1 - front; fading = 2.8; oldLayer = back;
   scenes[n].classList.add('on');
   dots.forEach((d, i) => d.classList.toggle('on', i === n));
@@ -658,6 +692,7 @@ function begin() {
   $('#gate').classList.add('off'); $('#ui').classList.add('on'); $('#dots').classList.add('on');
   dots[0].classList.add('on'); scenes[0].classList.add('on');
   started = true; tl = 0; ei = 0; if (M.ctx) off = M.ctx.currentTime;
+  const c0 = layers[front].c; c0.style.transition = 'none'; c0.style.transform = 'scale(1.07)'; void c0.offsetWidth; c0.style.transition = 'opacity 2.6s ease,transform 14s cubic-bezier(.2,.6,.3,1)'; c0.style.transform = 'scale(1)';
   spark(W / 2, H / 2, 30, true);
 }
 $('#start').addEventListener('click', begin);
